@@ -58,6 +58,9 @@ target_link_libraries(gridiron_cli PRIVATE gridiron_warnings Threads::Threads)
 
 add_executable(simulate src/main.cpp)
 add_executable(compare src/compare.cpp)
+# Full-game checkpoint statistics (points, punts, completions, ties); built so CI keeps it compiling.
+add_executable(m4_checkpoint scripts/m4_checkpoint.cpp)
+target_link_libraries(m4_checkpoint PRIVATE gridiron_cli gridiron_core gridiron_warnings)
 target_link_libraries(compare PRIVATE gridiron_cli gridiron_core gridiron_warnings)
 add_executable(gridiron_tests
         tests/cli/batch_csv_test.cpp
