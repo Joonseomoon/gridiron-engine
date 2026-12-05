@@ -27,6 +27,7 @@ if (GRIDIRON_WERROR)
 endif ()
 
 add_library(gridiron_core
+        src/engine/batch/ActionComparison.cpp
         src/engine/batch/BatchRunner.cpp
         src/engine/batch/BatchSummary.cpp
         src/engine/batch/ParallelFor.cpp
@@ -56,6 +57,8 @@ target_include_directories(gridiron_cli PUBLIC ${CMAKE_SOURCE_DIR}/src)
 target_link_libraries(gridiron_cli PRIVATE gridiron_warnings Threads::Threads)
 
 add_executable(simulate src/main.cpp)
+add_executable(compare src/compare.cpp)
+target_link_libraries(compare PRIVATE gridiron_cli gridiron_core gridiron_warnings)
 add_executable(gridiron_tests
         tests/cli/batch_csv_test.cpp
         tests/cli/batch_log_test.cpp
@@ -63,6 +66,8 @@ add_executable(gridiron_tests
         tests/cli/command_line_test.cpp
         tests/cli/game_log_test.cpp
         tests/cli/teams_test.cpp
+        tests/cli/compare_cli_test.cpp
+        tests/engine/batch/action_comparison_test.cpp
         tests/engine/batch/batch_runner_test.cpp
         tests/engine/batch/batch_summary_test.cpp
         tests/engine/batch/parallel_for_test.cpp
@@ -78,9 +83,10 @@ add_executable(gridiron_tests
         tests/integration/invariant_sweep_test.cpp
         tests/integration/policy_sensitivity_test.cpp
 )
-add_dependencies(gridiron_tests simulate)
+add_dependencies(gridiron_tests simulate compare)
 target_compile_definitions(gridiron_tests PRIVATE
         SIMULATE_PATH="$<TARGET_FILE:simulate>"
+        COMPARE_PATH="$<TARGET_FILE:compare>"
 )
 target_link_libraries(simulate PRIVATE gridiron_cli gridiron_core gridiron_warnings)
 target_link_libraries(gridiron_tests PRIVATE gtest_main gridiron_cli gridiron_core gridiron_warnings)
