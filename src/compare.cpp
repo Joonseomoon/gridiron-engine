@@ -27,7 +27,7 @@ template <typename Integer> bool parseInteger(std::string_view text, Integer& va
 int main(int argc, char* argv[]) {
     if (argc < 3) {
         std::cerr
-            << "usage: comapre HOME AWAY [field=value ...] [--games N] [--seed N] [--threads N] [--action NAME ...]\n";
+            << "usage: compare HOME AWAY [field=value ...] [--games N] [--seed N] [--threads N] [--action NAME ...]\n";
         return 1;
     }
 
@@ -91,7 +91,7 @@ int main(int argc, char* argv[]) {
 
             if (arg == "--games") {
                 if (!parseInteger(value, games) || games < 2 || games > gridiron::kMaxGames) {
-                    std::cerr << "--games must be beterrn 2 and " << gridiron::kMaxGames << '\n';
+                    std::cerr << "--games must be between 2 and " << gridiron::kMaxGames << '\n';
                     return 1;
                 }
             } else if (arg == "--seed") {
@@ -134,7 +134,7 @@ int main(int argc, char* argv[]) {
             } else if (value == "Away") {
                 side = gridiron::Possession::Away;
             } else {
-                std::cerr << field << " must be Home or Away , got '" << value << "'\n";
+                std::cerr << field << " must be Home or Away, got '" << value << "'\n";
                 return 1;
             }
 
@@ -154,7 +154,7 @@ int main(int argc, char* argv[]) {
         const char* end = value.data() + value.size();
         const auto [ptr, error] = std::from_chars(value.data(), end, parsed);
         if (error != std::errc{} || ptr != end) {
-            std::cerr << "invalid integer for down: '" << value << "'\n";
+            std::cerr << "invalid integer for " << field << ": '" << value << "'\n";
             return 1;
         }
         *entry->second = parsed;
@@ -173,9 +173,9 @@ int main(int argc, char* argv[]) {
     }
     const gridiron::Matchup matchup{.home = *home, .away = *away};
     const gridiron::LateGamePolicy lateGame;
-    const gridiron::Policies poliices{lateGame, lateGame};
+    const gridiron::Policies policies{lateGame, lateGame};
 
-    const auto result = gridiron::compareActions(start, matchup, poliices, actions, games, seed, threads);
+    const auto result = gridiron::compareActions(start, matchup, policies, actions, games, seed, threads);
 
     const auto& offense = start.possession == gridiron::Possession::Home ? *home : *away;
 

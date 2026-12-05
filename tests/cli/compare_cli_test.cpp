@@ -100,6 +100,7 @@ TEST(CompareCliTest, RejectsInvalidFieldsActionsAndOptions) {
     const ErrorCase cases[] = {
         {"BAL SEA downs=4", "unknown scenario field 'downs'"},
         {"BAL SEA down=4x", "invalid integer for down"},
+        {"BAL SEA quarter=x", "invalid integer for quarter"},
         {"BAL SEA possession=SEA", "possession must be Home or Away"},
         {"BAL SEA --action Kick", "unknown action 'Kick'"},
         {"BAL SEA --action Run --action Run", "duplicate action 'Run'"},

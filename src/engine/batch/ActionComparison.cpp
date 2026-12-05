@@ -15,7 +15,7 @@ namespace gridiron {
 ActionDifference pairedDifference(CandidateAction first, CandidateAction second, const std::vector<double>& firstValues,
                                   const std::vector<double>& secondValues) {
     if (firstValues.size() != secondValues.size() || firstValues.size() < 2) {
-        throw std::invalid_argument("pariedDifference requires equal sample sizes of at least two");
+        throw std::invalid_argument("pairedDifference requires equal sample sizes of at least two");
     }
 
     const double n = static_cast<double>(firstValues.size());
@@ -28,8 +28,8 @@ ActionDifference pairedDifference(CandidateAction first, CandidateAction second,
 
     for (std::size_t i = 0; i < firstValues.size(); ++i) {
         const double gameDifference = firstValues[i] - secondValues[i];
-        const double pariedDeviation = gameDifference - meanDifference;
-        pairedSquares += pariedDeviation * pariedDeviation;
+        const double pairedDeviation = gameDifference - meanDifference;
+        pairedSquares += pairedDeviation * pairedDeviation;
 
         const double firstDeviation = firstValues[i] - firstMean;
         const double secondDeviation = secondValues[i] - secondMean;
@@ -48,7 +48,7 @@ ActionDifference pairedDifference(CandidateAction first, CandidateAction second,
 }
 
 ActionComparison compareActions(const GameState& start, const Matchup& matchup, const Policies& policies,
-                                const std::vector<CandidateAction>& actions, int games, std::uint32_t batchseed,
+                                const std::vector<CandidateAction>& actions, int games, std::uint32_t batchSeed,
                                 int threads) {
     const auto problems = validateScenario(start);
     if (!problems.empty()) {
@@ -81,7 +81,7 @@ ActionComparison compareActions(const GameState& start, const Matchup& matchup, 
 
     parallelFor(games, threads, [&](int begin, int end) {
         for (int i = begin; i < end; ++i) {
-            const auto seed = batchseed + static_cast<std::uint32_t>(i);
+            const auto seed = batchSeed + static_cast<std::uint32_t>(i);
             const auto gameIndex = static_cast<std::size_t>(i);
 
             for (std::size_t a = 0; a < actions.size(); ++a) {
